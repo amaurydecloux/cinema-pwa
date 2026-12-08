@@ -1,16 +1,30 @@
-# React + Vite
+# Cinémathèque — PWA React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web progressive (PWA) qui exploite l'API REST **cinema-api** (PHP + MySQL) : catalogue de films, fiches des films et des réalisateurs, recherche, filtres par époque, frise chronologique, ajout / modification / suppression, liste « à voir » enregistrée sur l'appareil.
 
-Currently, two official plugins are available:
+Projet d'examen — HEPL, Écriture multimédia (EMMU3), cours « Techniques de développement d'applications web et mobiles ».
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> README provisoire : il sera complété à la fin du projet (import de la base, configuration de l'URL de l'API, test de la PWA).
 
-## React Compiler
+## Prérequis
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Node.js](https://nodejs.org/) 20.19 ou plus récent (testé avec Node 24)
+- [XAMPP](https://www.apachefriends.org/) (Apache + MySQL) avec l'API `cinema-api` dans `C:\xampp\htdocs\cinema-api`
 
-## Expanding the Oxlint configuration
+## Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```powershell
+npm install
+```
+
+## Lancement en développement
+
+```powershell
+npm run dev
+```
+
+Puis ouvrir `http://localhost:5173`.
+
+## Technologies
+
+React 19, Vite 8, React Router 7, CSS maison.

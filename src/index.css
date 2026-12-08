@@ -1,111 +1,174 @@
+/* =====================================================================
+   Cinémathèque (PWA) — même esprit que le site cinema-api :
+   fond noir comme une salle de cinéma, surfaces qui se distinguent par
+   un pas de luminosité, et une seule couleur, l'ambre (--primary).
+   ===================================================================== */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: dark;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --bg: #000000;              /* fond de la page */
+  --surface: #111111;         /* cartes, champs */
+  --surface-raised: #1c1c1c;  /* surface posée sur une surface */
+  --border: #1a1a1a;          /* séparations */
+  --control: #3a3a3a;         /* contour des champs et boutons secondaires */
+  --text: #ffffff;
+  --text-soft: #b4b4b4;
+  --text-muted: #949494;
+  --primary: #f2b33d;         /* l'ambre : la seule couleur de l'interface */
+  --primary-pale: #2b2414;
+  --error-bg: #2c1a20;
+  --error-text: #ef7a8d;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --radius: 18px;
+  --radius-small: 12px;
+  --gap: 14px;
+  --margin: 29px;
+  --sidebar-width: 232px;
+  --header-height: 64px;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* ===== Structure : colonne de gauche + partie principale ===== */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+/* Sans min-width: 0, la colonne principale refuse de rétrécir et la page déborde */
+.main { min-width: 0; }
+
+/* ===== Colonne de gauche ===== */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 0 12px 24px;
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--header-height);
+  padding: 0 8px;
+  text-decoration: none;
+}
+/* Le logo : les trous de la bobine prennent la couleur du fond, le disque est ambre */
+.brand-logo { width: 28px; height: 28px; flex: none; fill: var(--bg); }
+.brand-logo circle:first-child { fill: var(--primary); }
+.brand strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; font-stretch: 112%; }
+.brand small { display: block; font-size: 12px; color: var(--text-muted); }
+
+.sidebar-nav { display: flex; flex-direction: column; }
+.sidebar-nav a,
+.sidebar-add {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: #bbbbbb;
+  text-decoration: none;
+}
+.sidebar-nav a:hover,
+.sidebar-add:hover { background: var(--surface); color: var(--text); }
+.sidebar-title { margin: 22px 8px 8px; font-size: 13px; color: var(--text-muted); }
+.sidebar-add { margin-top: 8px; color: var(--text-muted); }
+
+/* ===== Barre du haut ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--header-height);
+  padding: 0 var(--margin);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+/* L'action principale est poussée tout à droite */
+.header .button-primary { margin-left: auto; }
+
+/* ===== Boutons ===== */
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+/* L'action principale : blanc à texte noir (inversion), jamais colorée */
+.button-primary { border: 0; background: var(--text); color: #000000; }
+.button-primary:hover { background: #e6e6e6; }
+.button-secondary { border: 1px solid var(--control); background: transparent; }
+.button-secondary:hover { background: var(--surface-raised); }
+
+/* ===== Contenu ===== */
+.content {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  gap: var(--gap);
+  padding: 24px var(--margin) 64px;
 }
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
+.content h1 {
   font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  font-stretch: 112%;
+}
+
+/* Messages de chargement, d'erreur et « … introuvable » (comme au cours) */
+.message { color: var(--text-soft); }
+.message a { color: var(--primary); }
+
+/* Liens provisoires de l'étape 2 (seront supprimés à l'étape 3) */
+.test-links { display: flex; flex-direction: column; gap: 6px; padding-left: 18px; color: var(--text-soft); }
+
+/* ===== Téléphone : la colonne de gauche passe en haut =====
+   (le menu repliable ☰ sera ajouté à l'étape 4) */
+@media (max-width: 760px) {
+  :root { --margin: 16px; }
+
+  .app { display: block; }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 0 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
   }
 }
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
