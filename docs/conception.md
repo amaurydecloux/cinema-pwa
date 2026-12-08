@@ -49,7 +49,8 @@ src/
 │   ├── EraFilter.jsx        boutons d'époque → onSelect
 │   ├── Timeline.jsx         la frise (un point = <Link> vers la fiche)
 │   ├── FilmList.jsx         la grille → FilmCard key={film.id}
-│   ├── FilmCard.jsx         affiche (ou titre si pas d'affiche) + infos
+│   ├── FilmCard.jsx         Poster + infos (toute la carte est un lien)
+│   ├── Poster.jsx           affiche, ou titre si pas d'affiche (carte + fiche film)
 │   ├── FilmForm.jsx         champs contrôlés + aperçu de l'affiche → onSubmit
 │   └── RealisateurForm.jsx
 └── pages/

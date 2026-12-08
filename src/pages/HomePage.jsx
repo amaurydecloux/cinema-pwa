@@ -1,22 +1,17 @@
-import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
+import FilmList from '../components/FilmList'
+import { useFilms } from '../hooks/useFilms'
 
-// Accueil / catalogue : grille d'affiches, filtres par époque et frise (getFilms, étape 3)
+// Accueil / catalogue (getFilms). Les filtres par époque et la frise arriveront à l'étape 4.
 function HomePage() {
+  const { films, loading, error } = useFilms()
+
   return (
     <Layout>
       <h1>Tous les films</h1>
-      <p className="message">Le catalogue (getFilms) arrivera à l'étape 3.</p>
-
-      {/* Liens provisoires pour tester les routes de l'étape 2 */}
-      <ul className="test-links">
-        <li><Link to="/films/1">Fiche du film 1</Link></li>
-        <li><Link to="/films/1/modifier">Modifier le film 1</Link></li>
-        <li><Link to="/realisateurs/1">Fiche du réalisateur 1</Link></li>
-        <li><Link to="/realisateurs/1/modifier">Modifier le réalisateur 1</Link></li>
-        <li><Link to="/recherche/nolan">Recherche « nolan »</Link></li>
-        <li><Link to="/adresse-inconnue">Adresse qui n'existe pas</Link></li>
-      </ul>
+      {loading && <p className="message">Chargement…</p>}
+      {error && <p className="message">Erreur : {error}</p>}
+      {!loading && !error && <FilmList films={films} />}
     </Layout>
   )
 }

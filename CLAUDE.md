@@ -87,10 +87,18 @@ Rapport API (Teams, cours A) : présentation, difficultés, structure du code (c
 ## Livrables finaux
 README (prérequis XAMPP + Node, import de cinema.sql, lancement de l'API, `npm install`, `npm run dev`, build/preview, URL de l'API), rapport API (Teams) + zip, rapport PWA (Moodle) + `.txt` avec l'URL du dépôt, fiche de préparation à l'oral (REST, CRUD, statuts HTTP, PDO/requêtes préparées, JOIN, clé étrangère, CORS, composants/props/state/hooks, useEffect, fetch/promesses, routing/SPA, manifest, service worker et stratégies de cache, installabilité — avec la ligne de code qui illustre chaque notion).
 
+## Décisions techniques prises en route
+- Hooks GET = modèle `useStudents` **exact** (pas de `setLoading(true)` au début de l'effet : oxlint signale `set-state-in-effect`). Seule adaptation : `useFilm` / `useRealisateur` renvoient `null` sur un 404 → la page affiche « … introuvable ». Conséquence connue : en passant d'un réalisateur à un autre (même page), l'ancien reste affiché jusqu'à la réponse suivante.
+- Les pages affichent le contenu seulement si `!loading && !error && donnée`.
+- Composant `Poster` (affiche ou titre) partagé par `FilmCard` et `FilmPage`. `NavLink` (classe `active`) dans la sidebar ; `end` sur le lien `/`.
+- La Sidebar n'est recréée que si on change de *type* de page (pas entre deux fiches réalisateur) → à l'étape 4, fermer le menu mobile explicitement au clic sur un lien.
+- CORS ajouté dans `cinema-api/api.php` le 8 décembre 2026 (3 en-têtes + OPTIONS → 200).
+- Données de l'API : les `id` sont des nombres en JSON (PHP 8.2 + PDO) → comparer avec `===` côté JS fonctionne, mais `useParams` donne des textes.
+
 ## Avancement
 - [x] Étape 1 — Conception (validée le 8 décembre 2026)
-- [ ] Étape 2 — Environnement : projet Vite créé, routes + Layout + pages vides, docs. Reste : dépôt GitHub (Amaury), validation.
-- [ ] Étape 3 — Communication avec l'API (CORS, config.js, hooks, api.js)
+- [x] Étape 2 — Environnement (validée le 8 décembre 2026). Dépôt GitHub : à créer/pousser par Amaury.
+- [ ] Étape 3 — Communication avec l'API : config.js, 6 hooks, pages/sidebar branchées, CORS fait. **Reste** : vérifier avec les données (MySQL de XAMPP était figé le 8 décembre 2026 → à redémarrer), puis validation.
 - [ ] Étape 4 — Interface
 - [ ] Étape 5 — PWA et tests
 - [ ] Étape 6 — Rapports, README, zip, fiche oral

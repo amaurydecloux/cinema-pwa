@@ -81,20 +81,31 @@ button { cursor: pointer; }
 .brand strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; font-stretch: 112%; }
 .brand small { display: block; font-size: 12px; color: var(--text-muted); }
 
-.sidebar-nav { display: flex; flex-direction: column; }
-.sidebar-nav a,
-.sidebar-add {
+.sidebar-nav,
+.realisateur-list { display: flex; flex-direction: column; }
+
+/* Un lien = une ligne : le nom à gauche, le nombre de films à droite */
+.sidebar-link {
   display: flex;
+  justify-content: space-between;
   align-items: center;
+  gap: 8px;
   height: 32px;
+  margin-bottom: 2px;
   padding: 0 8px;
   border-radius: 8px;
   color: #bbbbbb;
   text-decoration: none;
 }
-.sidebar-nav a:hover,
-.sidebar-add:hover { background: var(--surface); color: var(--text); }
+.sidebar-link:hover { background: var(--surface); color: var(--text); }
+/* NavLink ajoute la classe « active » au lien de la page affichée */
+.sidebar-link.active { color: var(--text); font-weight: 500; }
+.sidebar-link-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count { color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sidebar-link.active .count { color: var(--text); }
+
 .sidebar-title { margin: 22px 8px 8px; font-size: 13px; color: var(--text-muted); }
+.sidebar-message { padding: 0 8px; color: var(--text-muted); font-size: 13px; }
 .sidebar-add { margin-top: 8px; color: var(--text-muted); }
 
 /* ===== Barre du haut ===== */
@@ -112,6 +123,18 @@ button { cursor: pointer; }
 }
 /* L'action principale est poussée tout à droite */
 .header .button-primary { margin-left: auto; }
+
+.search-bar { flex: 1; max-width: 548px; min-width: 0; }
+.search-bar input {
+  width: 100%;
+  height: 36px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid #262626;
+  border-radius: 999px;
+}
+.search-bar input::placeholder { color: var(--text-muted); }
+.search-bar input:focus { outline: none; border-color: #6b6b6b; }
 
 /* ===== Boutons ===== */
 .button-primary,
@@ -146,12 +169,77 @@ button { cursor: pointer; }
   font-stretch: 112%;
 }
 
+.content h2 { margin-top: 12px; font-size: 16px; font-weight: 600; }
+
 /* Messages de chargement, d'erreur et « … introuvable » (comme au cours) */
 .message { color: var(--text-soft); }
 .message a { color: var(--primary); }
 
-/* Liens provisoires de l'étape 2 (seront supprimés à l'étape 3) */
-.test-links { display: flex; flex-direction: column; gap: 6px; padding-left: 18px; color: var(--text-soft); }
+.meta { color: var(--text-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* ===== Affiche (composant Poster) ===== */
+.poster {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Film sans affiche : son titre en grand à la place de l'image */
+.poster-empty {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* ===== Grille d'affiches (FilmList + FilmCard) ===== */
+.film-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 22px var(--gap);
+}
+.film-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  text-decoration: none;
+}
+.film-card .poster img { transition: transform 0.35s ease; }
+.film-card:hover .poster img { transform: scale(1.035); }
+.film-card-info { display: flex; flex-direction: column; gap: 2px; padding: 14px; }
+.film-card-info h3 { font-size: 15px; font-weight: 600; line-height: 1.3; }
+/* Synopsis coupé après 3 lignes */
+.synopsis {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== Fiche film ===== */
+.film-detail {
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.film-detail .poster { border-radius: var(--radius); }
+.film-detail-info { display: flex; flex-direction: column; gap: 8px; max-width: 60ch; }
+.film-detail-info .meta { font-size: 14px; }
+.film-detail-info a { color: var(--primary); }
 
 /* ===== Téléphone : la colonne de gauche passe en haut =====
    (le menu repliable ☰ sera ajouté à l'étape 4) */
@@ -167,6 +255,13 @@ button { cursor: pointer; }
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
+
+  .header { gap: 10px; }
+  .header .button-primary { padding: 0 14px; }
+
+  .film-list { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+  .film-detail { grid-template-columns: 1fr; }
+  .film-detail .poster { max-width: 260px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

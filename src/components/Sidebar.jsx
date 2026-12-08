@@ -1,7 +1,13 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
+import { useRealisateurs } from '../hooks/useRealisateurs'
+import { useFilms } from '../hooks/useFilms'
+import RealisateurList from './RealisateurList'
 
-// Colonne de gauche : la marque, les liens principaux et (à l'étape 3) la liste des réalisateurs
+// Colonne de gauche : la marque, les liens principaux et la liste des réalisateurs
 function Sidebar() {
+  const { realisateurs, loading, error } = useRealisateurs()
+  const { films } = useFilms() // seulement pour compter les films de chaque réalisateur
+
   return (
     <aside className="sidebar">
       <Link to="/" className="brand">
@@ -21,13 +27,16 @@ function Sidebar() {
       </Link>
 
       <nav className="sidebar-nav">
-        <Link to="/">Tous les films</Link>
-        <Link to="/ma-liste">Ma liste à voir</Link>
+        {/* end : « / » n'est actif que sur l'accueil, pas sur toutes les adresses qui commencent par / */}
+        <NavLink to="/" className="sidebar-link" end>Tous les films</NavLink>
+        <NavLink to="/ma-liste" className="sidebar-link">Ma liste à voir</NavLink>
       </nav>
 
       <p className="sidebar-title">Réalisateurs</p>
-      {/* Étape 3 : la liste des réalisateurs (getRealisateurs) viendra ici */}
-      <Link to="/realisateurs/nouveau" className="sidebar-add">+ Nouveau réalisateur</Link>
+      {loading && <p className="sidebar-message">Chargement…</p>}
+      {error && <p className="sidebar-message">Erreur : {error}</p>}
+      <RealisateurList realisateurs={realisateurs} films={films} />
+      <Link to="/realisateurs/nouveau" className="sidebar-link sidebar-add">+ Nouveau réalisateur</Link>
     </aside>
   )
 }
