@@ -61,3 +61,17 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 
 **Ce que j'ai vérifié / modifié**
 - _À compléter : ajouter / modifier / supprimer un film moi-même, essayer de supprimer un réalisateur qui a des films, tester le menu ☰ sur la taille « Mobile » des DevTools._
+
+## Étape 5 — PWA (8 décembre 2026)
+
+**Ce que l'IA a fait**
+- Script `scripts/generate-icons.js` (`npm run icons`, avec la bibliothèque sharp) : génère les icônes 72 → 512 px, une icône maskable et l'apple-touch-icon à partir du dessin de la bobine.
+- `public/manifest.json` (name, short_name, start_url, display standalone, couleurs, orientation, 9 icônes) ; balises `manifest`, `theme-color` et `apple-touch-icon` dans `index.html`.
+- `public/sw.js` écrit à la main : install (fichiers essentiels), activate (suppression des anciens caches + `clients.claim()`), fetch avec 3 cas : API → Network First ; pages de l'app → réseau d'abord avec `index.html` en secours ; autres fichiers (JS/CSS avec hash, icônes, affiches, police) → Cache First avec mise en cache au fil de l'eau. Les POST/PUT/DELETE ne passent jamais par le cache.
+- Enregistrement dans `main.jsx`, seulement si `import.meta.env.PROD` (pas en `npm run dev`).
+- Tests (build + preview) : service worker enregistré et actif, manifeste valide, 9 icônes en 200. Dans Chrome : après un rechargement, le cache contient les fichiers avec hash, les réponses de l'API visitées et les affiches. **Serveur preview arrêté** : l'app s'ouvre quand même, y compris une fiche jamais visitée (index.html + JS/CSS servis par le cache).
+- Problèmes rencontrés : (1) dans le navigateur intégré à l'application Claude, le service worker ne pouvait pas joindre l'API (`ERR_FAILED`) → test refait dans un vrai Chrome, où tout fonctionne : c'était une limite de cet outil, pas du code. (2) La case « Offline » émulée coupe la page mais pas le service worker → pour un vrai test hors ligne, il faut couper le serveur (ou cocher « Offline » dans Application → Service workers).
+- Téléphone : iPhone → explication du « contexte sécurisé » (service worker seulement en HTTPS ou sur localhost) et procédure de test via `npm run preview -- --host`.
+
+**Ce que j'ai vérifié / modifié**
+- _À compléter : installer l'app dans Chrome/Edge, la lancer depuis le menu Démarrer, tester hors ligne (Application → Service workers → Offline, ou arrêter Apache), tester sur l'iPhone._
