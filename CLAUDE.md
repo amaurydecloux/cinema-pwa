@@ -93,16 +93,22 @@ README (prérequis XAMPP + Node, import de cinema.sql, lancement de l'API, `npm 
 - Composant `Poster` (affiche ou titre) partagé par `FilmCard` et `FilmPage`. `NavLink` (classe `active`) dans la sidebar ; `end` sur le lien `/`.
 - La Sidebar n'est recréée que si on change de *type* de page (pas entre deux fiches réalisateur) → à l'étape 4, fermer le menu mobile explicitement au clic sur un lien.
 - CORS ajouté dans `cinema-api/api.php` le 8 décembre 2026 (3 en-têtes + OPTIONS → 200).
+- `src/api.js` : `send(method, query, data)` → `fetch` avec `body: new URLSearchParams(data)`, lit le JSON puis `throw new Error(json.message)` si `!response.ok`. Les pages appellent `addFilm(...).then(navigate).catch(setError)`. Après ajout/modif/suppression : `navigate(..., { replace: true })`.
+- Formulaires : un `useState` objet + `handleChange` générique (`[event.target.name]`), valeurs `null` → `''`. La page de modification n'affiche le formulaire qu'une fois la donnée chargée.
+- `src/eras.js` (ERAS, isInEra) et `src/format.js` (plural, period). Timeline : début = décennie du 1er film, fin ≥ 2030.
+- Favoris : `useFavoris` lit le localStorage au départ et écrit dans `toggleFavori` (pas d'effet). Un seul consommateur par écran (fiche film ou /ma-liste).
+- Menu mobile : `open` dans la Sidebar, `onClick={handleClose}` sur la div du menu (le clic d'un lien remonte jusqu'à elle).
+- Tests de suppression : ne jamais tenter de supprimer une vraie donnée (refusé par le classifieur) → créer des données de test.
 - Données de l'API : les `id` sont des nombres en JSON (PHP 8.2 + PDO) → comparer avec `===` côté JS fonctionne, mais `useParams` donne des textes.
 
 ## Avancement
 - [x] Étape 1 — Conception (validée le 8 décembre 2026)
 - [x] Étape 2 — Environnement (validée le 8 décembre 2026). Dépôt GitHub : à créer/pousser par Amaury.
-- [ ] Étape 3 — Communication avec l'API : config.js, 6 hooks, pages/sidebar branchées, CORS fait, vérifié avec les données (les 6 GET visibles dans Network). Reste : validation d'Amaury.
+- [x] Étape 3 — Communication avec l'API (validée le 8 décembre 2026).
+- [ ] Étape 4 — Interface : accueil (résumé, EraFilter, Timeline), api.js, FilmForm/RealisateurForm + pages ajout/modif, suppression avec confirm(), useFavoris + /ma-liste, menu ☰ mobile, CSS tablette/mobile. Tout testé dans le navigateur (CRUD avec données de test, puis nettoyé). Reste : validation d'Amaury.
+- [ ] Étape 5 — PWA et tests
+- [ ] Étape 6 — Rapports, README, zip, fiche oral
 
 ## Dépannage XAMPP
 - 8 décembre 2026 : MySQL refusait de démarrer (`Incorrect file format 'proxies_priv'`, table système Aria abîmée après un arrêt brutal). Réparé en copiant `C:\xampp\mysql\backup\mysql\proxies_priv.MAD/.MAI` dans `data\mysql\` (fichiers abîmés gardés dans `C:\xampp\mysql\backup_proxies_priv_2026-12-08\`). Pour voir l'erreur réelle : `C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --console`.
 - Conseil donné à Amaury : toujours cliquer Stop sur MySQL dans XAMPP avant d'éteindre le PC.
-- [ ] Étape 4 — Interface
-- [ ] Étape 5 — PWA et tests
-- [ ] Étape 6 — Rapports, README, zip, fiche oral

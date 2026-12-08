@@ -34,6 +34,8 @@ src/
 ├── App.jsx             uniquement <Routes> / <Route>
 ├── config.js           API_URL (une seule constante)
 ├── api.js              fonctions POST / PUT / DELETE
+├── eras.js             les époques du filtre (ERAS, isInEra)
+├── format.js           plural(), period() pour les textes calculés
 ├── index.css           variables (--primary, --surface…) reprises de cinema-api/style.css
 ├── hooks/
 │   ├── useFilms.js                 useFilm.js

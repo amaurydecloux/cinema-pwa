@@ -45,3 +45,19 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 
 **Ce que j'ai vérifié / modifié**
 - _À compléter : refaire le parcours moi-même, et arrêter Apache dans XAMPP pour voir le message « Erreur : Failed to fetch »._
+
+## Étape 4 — Interface (8 décembre 2026)
+
+**Ce que l'IA a fait**
+- Accueil : résumé calculé (« 42 films de 16 réalisateurs, de 1954 à 2023 »), filtres par époque (`EraFilter` + `src/eras.js`), frise (`Timeline`) dont les points sont des liens vers les fiches. Le filtrage est une donnée dérivée (`films.filter(...)`), sans nouvel appel à l'API.
+- `src/api.js` : une fonction `send()` pour POST / PUT / DELETE (body `URLSearchParams`, comme « Form encoded » dans Thunder Client) qui lance une erreur avec le message de l'API en cas de 400/404, et 6 petites fonctions (`addFilm`, `updateFilm`, `deleteFilm`, …).
+- Formulaires `FilmForm` et `RealisateurForm` (un seul `useState` objet, un seul `handleChange`, copie avec `...values`), partagés par les pages d'ajout et de modification. Aperçu de l'affiche en direct.
+- Fiches : Modifier, Supprimer (avec `confirm()`), message de l'API si elle refuse ; fiche réalisateur avec initiales, résumé, frise et filmographie.
+- Favoris « Ma liste à voir » : hook `useFavoris` (localStorage + JSON), bouton ☆/★ sur la fiche, page `/ma-liste`. Un film supprimé est aussi retiré de la liste.
+- Menu ☰ repliable sur téléphone (state `open` dans la Sidebar ; un clic sur un lien du menu le referme). Barre du haut sur deux lignes sur téléphone. Réglages tablette.
+- Tests faits dans le navigateur, uniquement avec des données de test créées puis supprimées : ajout d'un film (→ fiche n° 44, compteur de Nolan passé à 4), Ma liste, modification (titre + affiche), suppression (Annuler puis OK) ; ajout / modification d'une réalisatrice de test, ajout d'un film à son nom, **tentative de suppression refusée par l'API avec « Impossible : ce réalisateur a encore des films »**, puis suppression du film et de la réalisatrice. La base est revenue à 42 films / 16 réalisateurs (les prochains id seront 46 et 18, c'est normal avec AUTO_INCREMENT).
+- Remarque : l'outil de sécurité de Claude a refusé que l'IA tente de supprimer un vrai réalisateur (Christopher Nolan) pour tester le refus ; le test a été refait avec des données de test.
+- Corrections après test : frise qui commençait toujours en 1950 (les films de Nolan étaient hors écran sur téléphone) → elle commence maintenant à la décennie du premier film ; fiche film trop serrée sur tablette → affiche réduite à 200 px.
+
+**Ce que j'ai vérifié / modifié**
+- _À compléter : ajouter / modifier / supprimer un film moi-même, essayer de supprimer un réalisateur qui a des films, tester le menu ☰ sur la taille « Mobile » des DevTools._
