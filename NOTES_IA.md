@@ -32,7 +32,7 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 **Ce que j'ai vérifié / modifié**
 - _À compléter : lancer `npm run dev`, cliquer sur les liens de test, essayer le bouton Retour, regarder une adresse inconnue._
 
-## Étape 3 — Communication avec l'API (8 décembre 2026, en cours)
+## Étape 3 — Communication avec l'API (8 décembre 2026)
 
 **Ce que l'IA a fait**
 - Écrit `src/config.js` (une seule constante `API_URL`, qui utilise `window.location.hostname` pour marcher aussi depuis un téléphone).
@@ -40,7 +40,8 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 - Première version des hooks avec `setLoading(true)` au début de l'effet → l'outil oxlint du projet a signalé 4 avertissements `set-state-in-effect`. L'IA a retiré ces lignes : les hooks sont redevenus identiques au modèle du cours.
 - Branché les hooks : catalogue (HomePage), fiche film, fiche réalisateur + ses films, page de recherche, liste des réalisateurs avec compteur dans la sidebar. Composants `FilmList`, `FilmCard`, `Poster`, `RealisateurList`, `SearchBar`.
 - **CORS** : montré l'erreur dans la console du navigateur (« blocked by CORS policy », puis « Response to preflight request doesn't pass access control check » pour le DELETE), expliqué la notion d'origine et la requête OPTIONS, puis ajouté 3 en-têtes et la réponse 200 à OPTIONS en haut de `cinema-api/api.php`. Vérifié ensuite que GET, PUT et DELETE passent depuis `localhost:5173`.
-- Problème rencontré : MySQL (XAMPP) figé depuis son démarrage (connexions acceptées mais aucune réponse, 0,1 s de processeur utilisée) → toutes les requêtes qui touchent la base restent bloquées. Diagnostic fait avec curl et le journal `mysql_error.log`. Il faut redémarrer MySQL dans le panneau XAMPP.
+- **Problème rencontré : MySQL en panne.** D'abord figé (connexions acceptées, aucune réponse), puis il refusait de redémarrer depuis le panneau XAMPP. L'IA l'a lancé une fois en mode console pour lire l'erreur : `Fatal error: Can't open and lock privilege tables: Incorrect file format 'proxies_priv'`. Les fichiers de cette table système (base interne `mysql`) étaient abîmés depuis le 4 décembre (arrêt brutal). Réparation : fichiers abîmés mis de côté dans `C:\xampp\mysql\backup_proxies_priv_2026-12-08\`, puis remplacés par la copie d'origine fournie par XAMPP (`C:\xampp\mysql\backup\mysql\proxies_priv.MAD` et `.MAI`). La base `cinema` n'a pas été touchée (42 films, 16 réalisateurs).
+- Vérifié dans le navigateur avec les vraies données : 42 affiches au catalogue ; sidebar avec les 16 réalisateurs et leurs compteurs (Spielberg 4, Tarantino 3…) ; fiche « Inception » → lien vers Christopher Nolan → ses 3 films par année, son nom surligné dans la sidebar ; recherche tapée « spielberg » + Entrée → 4 films ; « zzz » → « Aucun film ne correspond » ; `/films/999` → « Film introuvable » ; `/realisateurs/999` → « Réalisateur introuvable ». Onglet Network : les 6 actions GET sont bien appelées (chacune deux fois en développement à cause de StrictMode).
 
 **Ce que j'ai vérifié / modifié**
-- _À compléter après le redémarrage de MySQL : catalogue, fiche film, fiche réalisateur, recherche, compteurs, « Film introuvable » sur /films/999, message d'erreur quand Apache est arrêté._
+- _À compléter : refaire le parcours moi-même, et arrêter Apache dans XAMPP pour voir le message « Erreur : Failed to fetch »._

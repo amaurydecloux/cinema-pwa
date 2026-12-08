@@ -98,7 +98,11 @@ README (prérequis XAMPP + Node, import de cinema.sql, lancement de l'API, `npm 
 ## Avancement
 - [x] Étape 1 — Conception (validée le 8 décembre 2026)
 - [x] Étape 2 — Environnement (validée le 8 décembre 2026). Dépôt GitHub : à créer/pousser par Amaury.
-- [ ] Étape 3 — Communication avec l'API : config.js, 6 hooks, pages/sidebar branchées, CORS fait. **Reste** : vérifier avec les données (MySQL de XAMPP était figé le 8 décembre 2026 → à redémarrer), puis validation.
+- [ ] Étape 3 — Communication avec l'API : config.js, 6 hooks, pages/sidebar branchées, CORS fait, vérifié avec les données (les 6 GET visibles dans Network). Reste : validation d'Amaury.
+
+## Dépannage XAMPP
+- 8 décembre 2026 : MySQL refusait de démarrer (`Incorrect file format 'proxies_priv'`, table système Aria abîmée après un arrêt brutal). Réparé en copiant `C:\xampp\mysql\backup\mysql\proxies_priv.MAD/.MAI` dans `data\mysql\` (fichiers abîmés gardés dans `C:\xampp\mysql\backup_proxies_priv_2026-12-08\`). Pour voir l'erreur réelle : `C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --console`.
+- Conseil donné à Amaury : toujours cliquer Stop sur MySQL dans XAMPP avant d'éteindre le PC.
 - [ ] Étape 4 — Interface
 - [ ] Étape 5 — PWA et tests
 - [ ] Étape 6 — Rapports, README, zip, fiche oral
