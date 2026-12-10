@@ -80,4 +80,6 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 
 **Ce que j'ai vérifié / modifié**
 - 10 décembre 2026 : application installée dans Edge (icône « Application disponible » de la barre d'adresse) : elle s'ouvre dans sa propre fenêtre avec l'icône de la bobine.
-- _À compléter : tester hors ligne (Application → Service workers → Offline, ou arrêter Apache), tester sur l'iPhone._
+- 10 décembre 2026 : test hors ligne réussi (les pages déjà visitées s'affichent avec leurs données).
+- iPhone : `npm run preview -- --host` refusait de démarrer (« Found another Vite preview process for this project ») car un preview tournait déjà dans un autre terminal → l'arrêter d'abord (Ctrl+C). Le PC est relié au partage de connexion de l'iPhone (adresse 172.20.10.2).
+- _À compléter : résultat du test sur l'iPhone._
