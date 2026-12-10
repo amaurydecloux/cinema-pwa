@@ -106,7 +106,7 @@ README (prérequis XAMPP + Node, import de cinema.sql, lancement de l'API, `npm 
 - [x] Étape 2 — Environnement (validée le 8 décembre 2026). Dépôt GitHub : à créer/pousser par Amaury.
 - [x] Étape 3 — Communication avec l'API (validée le 8 décembre 2026).
 - [x] Étape 4 — Interface (validée le 8 décembre 2026).
-- [ ] Étape 5 — PWA : icônes (`npm run icons`, sharp), manifest.json, sw.js (Network First API, réseau d'abord pour les pages + index.html en secours, Cache First pour le reste), enregistrement si `import.meta.env.PROD`. Testé dans Chrome (build + preview, cache, serveur arrêté). Reste : validation d'Amaury, ses tests (installation, Offline, iPhone).
+- [ ] Étape 5 — PWA : icônes (`npm run icons`, sharp), manifest.json, sw.js (Network First API, réseau d'abord pour les pages + index.html en secours, Cache First pour le reste), enregistrement si `import.meta.env.PROD`. Testé dans Chrome (build + preview, cache, serveur arrêté). Installée par Amaury dans Edge le 10 décembre 2026. Reste : validation d'Amaury, ses tests Offline et iPhone.
 
 ## PWA — points techniques
 - Téléphone d'Amaury : **iPhone**. En `http://IP-du-PC:4173` le service worker est refusé (contexte non sécurisé) : app OK + « Sur l'écran d'accueil » OK, mais pas de hors-ligne. Installation + hors-ligne démontrés sur PC (Chrome/Edge, localhost = sécurisé). HTTPS sur iPhone non retenu (tunnel public + mixed content avec l'API en HTTP).

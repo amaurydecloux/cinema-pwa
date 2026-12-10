@@ -79,4 +79,5 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 - Vérification dans Chrome après réparation : 42 films, service worker actif, critères du manifeste remplis, fichiers avec hash et réponses de l'API dans le cache (capture : `docs/captures/chrome-pwa-accueil.png`). Dans Edge, l'icône « Application disponible » apparaît dans la barre d'adresse.
 
 **Ce que j'ai vérifié / modifié**
-- _À compléter : installer l'app dans Chrome/Edge, la lancer depuis le menu Démarrer, tester hors ligne (Application → Service workers → Offline, ou arrêter Apache), tester sur l'iPhone._
+- 10 décembre 2026 : application installée dans Edge (icône « Application disponible » de la barre d'adresse) : elle s'ouvre dans sa propre fenêtre avec l'icône de la bobine.
+- _À compléter : tester hors ligne (Application → Service workers → Offline, ou arrêter Apache), tester sur l'iPhone._
