@@ -73,5 +73,10 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 - Problèmes rencontrés : (1) dans le navigateur intégré à l'application Claude, le service worker ne pouvait pas joindre l'API (`ERR_FAILED`) → test refait dans un vrai Chrome, où tout fonctionne : c'était une limite de cet outil, pas du code. (2) La case « Offline » émulée coupe la page mais pas le service worker → pour un vrai test hors ligne, il faut couper le serveur (ou cocher « Offline » dans Application → Service workers).
 - Téléphone : iPhone → explication du « contexte sécurisé » (service worker seulement en HTTPS ou sur localhost) et procédure de test via `npm run preview -- --host`.
 
+**10 décembre 2026 — deux problèmes rencontrés en testant**
+- `localhost:4173` refusait la connexion : j'avais lancé `npm run build` et `npm run preview` depuis `C:\xampp\htdocs` au lieu de `C:\xampp\htdocs\cinema-pwa` (npm cherche `package.json` dans le dossier courant). L'IA a relancé les commandes dans le bon dossier.
+- L'app affichait « Unexpected token '<' … is not valid JSON » : l'API renvoyait une erreur PHP (`Table 'cinema.realisateurs' doesn't exist in engine`). Le journal de MySQL montrait qu'il n'avait plus été arrêté proprement depuis le 8 décembre (crash recovery à chaque démarrage) et le fichier `realisateurs.ibd` était abîmé. Avec mon accord, l'IA a sauvegardé les fichiers de la base (`C:\xampp\mysql\backup_cinema_2026-12-10\`), supprimé la base `cinema` et réimporté `cinema.sql` (16 réalisateurs, 42 films, `CHECK TABLE` OK). Leçon : arrêter MySQL proprement avant d'éteindre le PC (`mysqladmin -u root shutdown` ou Stop dans XAMPP).
+- Vérification dans Chrome après réparation : 42 films, service worker actif, critères du manifeste remplis, fichiers avec hash et réponses de l'API dans le cache (capture : `docs/captures/chrome-pwa-accueil.png`). Dans Edge, l'icône « Application disponible » apparaît dans la barre d'adresse.
+
 **Ce que j'ai vérifié / modifié**
 - _À compléter : installer l'app dans Chrome/Edge, la lancer depuis le menu Démarrer, tester hors ligne (Application → Service workers → Offline, ou arrêter Apache), tester sur l'iPhone._

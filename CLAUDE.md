@@ -118,3 +118,6 @@ README (prérequis XAMPP + Node, import de cinema.sql, lancement de l'API, `npm 
 ## Dépannage XAMPP
 - 8 décembre 2026 : MySQL refusait de démarrer (`Incorrect file format 'proxies_priv'`, table système Aria abîmée après un arrêt brutal). Réparé en copiant `C:\xampp\mysql\backup\mysql\proxies_priv.MAD/.MAI` dans `data\mysql\` (fichiers abîmés gardés dans `C:\xampp\mysql\backup_proxies_priv_2026-12-08\`). Pour voir l'erreur réelle : `C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --console`.
 - Conseil donné à Amaury : toujours cliquer Stop sur MySQL dans XAMPP avant d'éteindre le PC.
+- 10 décembre 2026 : `Table 'cinema.realisateurs' doesn't exist in engine` (realisateurs.ibd abîmé lors d'un arrêt brutal le 8/12 à 22h30 ; aucun arrêt propre dans le journal depuis). Fichiers sauvegardés dans `C:\xampp\mysql\backup_cinema_2026-12-10\`, base supprimée et `cinema.sql` réimporté (accord d'Amaury). Symptôme côté PWA : « Unexpected token '<' … is not valid JSON » (l'API renvoie une erreur PHP en HTML) → regarder d'abord la réponse brute de l'API avec curl.
+- Toujours lancer npm depuis `C:\xampp\htdocs\cinema-pwa` (sinon ENOENT package.json).
+- Le Chrome de l'outil chrome-devtools (contexte isolé) ne permet pas d'installer la PWA ni ne déclenche `beforeinstallprompt` : l'installation se teste dans le Chrome/Edge d'Amaury.
