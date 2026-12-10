@@ -82,4 +82,4 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 - 10 décembre 2026 : application installée dans Edge (icône « Application disponible » de la barre d'adresse) : elle s'ouvre dans sa propre fenêtre avec l'icône de la bobine.
 - 10 décembre 2026 : test hors ligne réussi (les pages déjà visitées s'affichent avec leurs données).
 - iPhone : `npm run preview -- --host` refusait de démarrer (« Found another Vite preview process for this project ») car un preview tournait déjà dans un autre terminal → l'arrêter d'abord (Ctrl+C). Le PC est relié au partage de connexion de l'iPhone (adresse 172.20.10.2).
-- _À compléter : résultat du test sur l'iPhone._
+- 10 décembre 2026 : test sur iPhone réussi (Safari sur `http://172.20.10.2:4173`, données de l'API chargées, ajout sur l'écran d'accueil). Comme prévu, pas de service worker sur iPhone en HTTP (contexte non sécurisé) : le hors-ligne se démontre sur le PC.
