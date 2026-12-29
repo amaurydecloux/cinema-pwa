@@ -106,14 +106,14 @@ README (prérequis XAMPP + Node, import de cinema.sql, lancement de l'API, `npm 
 - [x] Étape 2 — Environnement (validée le 8 décembre 2026). Dépôt GitHub : à créer/pousser par Amaury.
 - [x] Étape 3 — Communication avec l'API (validée le 8 décembre 2026).
 - [x] Étape 4 — Interface (validée le 8 décembre 2026).
-- [ ] Étape 5 — PWA : icônes (`npm run icons`, sharp), manifest.json, sw.js (Network First API, réseau d'abord pour les pages + index.html en secours, Cache First pour le reste), enregistrement si `import.meta.env.PROD`. Testé dans Chrome (build + preview, cache, serveur arrêté). Installée par Amaury dans Edge le 10 décembre 2026 ; hors ligne OK ; iPhone OK (Safari via le partage de connexion, PC en 172.20.10.2). Reste : feu vert d'Amaury pour l'étape 6.
+- [ ] Étape 5 — PWA : icônes (`npm run icons`, sharp), manifest.json, sw.js (Network First API, réseau d'abord pour les pages + index.html en secours, Cache First pour le reste), enregistrement si `import.meta.env.PROD`. Testé dans Chrome (build + preview, cache, serveur arrêté). Installée par Amaury dans Edge le 10 décembre 2026 ; hors ligne OK ; iPhone OK (Safari via le partage de connexion, PC en 172.20.10.2). Terminée.
 
 ## PWA — points techniques
 - Téléphone d'Amaury : **iPhone**. En `http://IP-du-PC:4173` le service worker est refusé (contexte non sécurisé) : app OK + « Sur l'écran d'accueil » OK, mais pas de hors-ligne. Installation + hors-ligne démontrés sur PC (Chrome/Edge, localhost = sécurisé). HTTPS sur iPhone non retenu (tunnel public + mixed content avec l'API en HTTP).
 - Le navigateur intégré de l'application Claude bloque les requêtes du service worker vers `localhost:80` → tester la PWA dans le vrai Chrome (outil chrome-devtools) ou laisser Amaury tester.
 - L'émulation « Offline » de la page ne coupe pas le service worker : pour tester, arrêter le serveur preview ou cocher Offline dans Application → Service workers.
 - Changer `CACHE_NAME` (v1 → v2) à chaque nouvelle version livrée.
-- [ ] Étape 6 — Rapports, README, zip, fiche oral
+- [ ] Étape 6 — Fait : README, captures, rapport PWA v1 (`docs/rapport/rapport-pwa.html` → PDF avec Edge headless `--print-to-pdf`). Reste : encadré rouge de la rubrique 6 (Amaury), rapport API + zip Teams, fiche oral, `.txt` avec URL du dépôt.
 
 ## Dépannage XAMPP
 - 8 décembre 2026 : MySQL refusait de démarrer (`Incorrect file format 'proxies_priv'`, table système Aria abîmée après un arrêt brutal). Réparé en copiant `C:\xampp\mysql\backup\mysql\proxies_priv.MAD/.MAI` dans `data\mysql\` (fichiers abîmés gardés dans `C:\xampp\mysql\backup_proxies_priv_2026-12-08\`). Pour voir l'erreur réelle : `C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --console`.

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport PWA — Cinémathèque — Amaury Decloux</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 20mm; @bottom-left { content: "Cinémathèque — rapport PWA"; font: 8.5pt "Segoe UI", sans-serif; color: #666; } @bottom-right { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #666; } }
+@page :first { @bottom-left { content: ""; } @bottom-right { content: ""; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.5pt/1.5 "Segoe UI", Arial, sans-serif; color: #1a1a1a; }
+h1, h2, h3 { line-height: 1.25; break-after: avoid; }
+h1 { font-size: 19pt; margin: 0 0 5mm; padding-bottom: 2mm; border-bottom: 2px solid #d99a1f; }
+h2 { font-size: 13pt; margin: 7mm 0 2mm; }
+h3 { font-size: 11pt; margin: 5mm 0 1.5mm; }
+p { margin: 0 0 2.5mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; } li { margin-bottom: 1mm; }
+section { break-before: page; }
+code { font: 9pt Consolas, monospace; background: #f3f1ec; padding: 0 1mm; border-radius: 2px; }
+pre { font: 8.3pt/1.45 Consolas, monospace; background: #f3f1ec; padding: 3mm 4mm; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; margin: 0 0 3mm; }
+pre code { background: none; padding: 0; font: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 0 0 4mm; }
+th { text-align: left; background: #f3f1ec; } th, td { border: 1px solid #d8d4ca; padding: 1.4mm 2mm; vertical-align: top; } tr { break-inside: avoid; }
+td code { font-size: 8.4pt; background: none; padding: 0; overflow-wrap: anywhere; }
+figure { margin: 2mm 0 5mm; break-inside: avoid; } figure img { display: block; width: 100%; border: 1px solid #ccc; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 1.2mm; }
+.row { display: flex; gap: 6mm; align-items: flex-start; } .row figure { flex: 1; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover h1 { font-size: 34pt; border: 0; margin: 7mm 0 2mm; } .cover .sub { font-size: 14pt; color: #444; }
+.cover dl { display: grid; grid-template-columns: 38mm 1fr; gap: 1.5mm 4mm; margin: 0; } dt { color: #666; } dd { margin: 0; }
+.toc { list-style: none; padding: 0; } .toc li { border-bottom: 1px solid #e5e1d8; padding: 1.8mm 0; margin: 0; }
+.todo { border: 1.5px dashed #c0392b; background: #fdf1ef; padding: 3mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+svg text { font-family: "Segoe UI", sans-serif; }
+figure.wide { width: 82%; }
+p:has(+ pre), p:has(+ figure), p:has(+ table) { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+table.keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <svg width="78" height="78" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#f2b33d"/><g fill="#fff"><circle cx="16" cy="8" r="3.4"/><circle cx="23.6" cy="13.5" r="3.4"/><circle cx="20.7" cy="22.5" r="3.4"/><circle cx="11.3" cy="22.5" r="3.4"/><circle cx="8.4" cy="13.5" r="3.4"/><circle cx="16" cy="16" r="1.6"/></g></svg>
+    <h1>Cinémathèque</h1>
+    <p class="sub">Une application web progressive (PWA) connectée à une API REST</p>
+  </div>
+  <div>
+    <h2>Contenu</h2>
+    <ol class="toc">
+      <li>1. Sujet, contexte et objectifs</li><li>2. Schéma relationnel de la base de données</li><li>3. Points terminaux de l'API</li><li>4. Fonctionnalités de l'application</li><li>5. Environnement technique</li><li>6. Utilisation de l'intelligence artificielle</li>
+    </ol>
+  </div>
+  <dl>
+    <dt>Étudiant</dt><dd>Amaury Decloux</dd>
+    <dt>Formation</dt><dd>Écriture multimédia, 3e année (EMMU3), HEPL</dd>
+    <dt>Cours</dt><dd>Techniques de développement d'applications web et mobiles</dd>
+    <dt>Enseignant</dt><dd>M. Ernotte</dd>
+    <dt>Année</dt><dd>2026-2027</dd>
+  </dl>
+</div>
+
+<section>
+<h1>1. Sujet, contexte et objectifs</h1>
+<h2>Le sujet</h2>
+<p>La Cinémathèque est un catalogue de films et de leurs réalisateurs. Au départ, la base contient 42 films de 16 réalisateurs, sortis entre 1954 et 2023. L'utilisateur peut parcourir le catalogue, consulter une fiche, faire une recherche et gérer le contenu : ajouter, modifier ou supprimer un film ou un réalisateur.</p>
+<h2>Le contexte</h2>
+<p>Le projet réunit les deux cours de l'unité d'enseignement :</p>
+<ul>
+  <li>dans le cours de M. Mattioli, j'ai réalisé <code>cinema-api</code>, une API REST en PHP reliée à une base MySQL ;</li>
+  <li>dans le cours de M. Ernotte, je réalise <code>cinema-pwa</code>, l'application React qui exploite cette API.</li>
+</ul>
+<p>Les deux parties sont indépendantes. L'application ne lit jamais la base directement : elle envoie des requêtes HTTP à l'API, qui lui répond en JSON.</p>
+<svg viewBox="0 0 640 96" width="100%" role="img" aria-label="La PWA React échange du JSON avec l'API PHP, qui interroge MySQL en SQL">
+  <g fill="#f3f1ec" stroke="#b9b3a4"><rect x="1" y="18" width="160" height="60" rx="5"/><rect x="240" y="18" width="160" height="60" rx="5"/><rect x="479" y="18" width="160" height="60" rx="5"/></g>
+  <g text-anchor="middle" font-size="13"><text x="81" y="44" font-weight="600">PWA React</text><text x="320" y="44" font-weight="600">API PHP</text><text x="559" y="44" font-weight="600">MySQL</text></g>
+  <g text-anchor="middle" font-size="10.5" fill="#555"><text x="81" y="62">navigateur, port 4173</text><text x="320" y="62">Apache, port 80</text><text x="559" y="62">base cinema, port 3306</text><text x="200" y="38">HTTP / JSON</text><text x="439" y="38">SQL (PDO)</text></g>
+  <g stroke="#d99a1f" stroke-width="2" fill="none"><path d="M168 50H233M407 50H472"/></g><g fill="#d99a1f"><path d="M233 45l7 5-7 5zM168 45l-7 5 7 5zM472 45l7 5-7 5zM407 45l-7 5 7 5z"/></g>
+</svg>
+<h2>Les objectifs</h2>
+<ul>
+  <li>Utiliser <strong>les six points terminaux GET</strong> de l'API, chacun dans une vue identifiable.</li>
+  <li>Utiliser aussi POST, PUT et DELETE, au moyen de formulaires.</li>
+  <li>Obtenir une application <strong>installable</strong>, avec un manifeste, des icônes et un service worker.</li>
+  <li>Continuer à afficher les pages déjà visitées quand on est hors ligne.</li>
+  <li>Proposer une interface utilisable sur ordinateur, tablette et smartphone.</li>
+  <li>Informer l'utilisateur pendant un chargement et en cas d'erreur.</li>
+</ul>
+</section>
+
+<section>
+<h1>2. Schéma relationnel de la base de données</h1>
+<p>La base <code>cinema</code> contient deux tables, reliées par une relation 1-N : un réalisateur peut avoir plusieurs films, et un film a un seul réalisateur.</p>
+<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Table realisateurs reliée à la table films par realisateur_id">
+  <g fill="#fff" stroke="#8d8778"><rect x="1" y="30" width="235" height="134" rx="4"/><rect x="390" y="10" width="249" height="212" rx="4"/></g>
+  <path d="M1 58V34a4 4 0 0 1 4-4h227a4 4 0 0 1 4 4v24z" fill="#f2b33d"/><path d="M390 38V14a4 4 0 0 1 4-4h241a4 4 0 0 1 4 4v24z" fill="#f2b33d"/>
+  <g font-size="13.5" font-weight="600"><text x="12" y="49">realisateurs</text><text x="401" y="29">films</text></g>
+  <g font-size="12"><text x="12" y="80" font-weight="600">id (clé primaire)</text><text x="12" y="104">nom</text><text x="12" y="128">nationalite</text><text x="12" y="152">photo</text>
+  <text x="401" y="60" font-weight="600">id (clé primaire)</text><text x="401" y="84">titre</text><text x="401" y="108">annee</text><text x="401" y="132">genre</text><text x="401" y="156">synopsis</text><text x="401" y="180">affiche</text><text x="401" y="206" font-weight="600">realisateur_id (clé étr.)</text></g>
+  <g font-size="10.5" fill="#666" text-anchor="end"><text x="227" y="80">INT</text><text x="227" y="104">VARCHAR(255)</text><text x="227" y="128">VARCHAR(100)</text><text x="227" y="152">VARCHAR(255)</text><text x="630" y="60">INT</text><text x="630" y="84">VARCHAR(255)</text><text x="630" y="108">INT</text><text x="630" y="132">VARCHAR(100)</text><text x="630" y="156">TEXT</text><text x="630" y="180">VARCHAR(255)</text><text x="630" y="206">INT</text></g>
+  <path d="M236 76H313V202H390" fill="none" stroke="#d99a1f" stroke-width="2"/><g font-size="13" font-weight="600"><text x="243" y="70">1</text><text x="374" y="196">N</text></g>
+</svg>
+<ul>
+  <li><strong>Clé primaire :</strong> <code>id</code> identifie chaque ligne. MySQL l'attribue automatiquement (<code>AUTO_INCREMENT</code>).</li>
+  <li><strong>Clé étrangère :</strong> <code>films.realisateur_id</code> désigne un <code>realisateurs.id</code>. MySQL refuse donc de supprimer un réalisateur qui a encore des films. L'API vérifie ce cas avant et renvoie un message clair.</li>
+  <li><strong>Affiches et photos :</strong> la base ne garde que l'adresse (URL) de l'image. Les affiches viennent de TMDB et de Wikipédia. Aucune photo de réalisateur n'est encore renseignée : l'application affiche alors ses initiales.</li>
+</ul>
+<pre>CREATE TABLE films (
+  id INT NOT NULL AUTO_INCREMENT,
+  titre VARCHAR(255) NOT NULL,
+  annee INT DEFAULT NULL,
+  genre VARCHAR(100) DEFAULT NULL,
+  synopsis TEXT DEFAULT NULL,
+  affiche VARCHAR(255) DEFAULT NULL,
+  realisateur_id INT DEFAULT NULL,
+  PRIMARY KEY (id),
+  KEY realisateur_id (realisateur_id),
+  CONSTRAINT films_ibfk_1 FOREIGN KEY (realisateur_id) REFERENCES realisateurs (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</pre>
+</section>
+
+<section>
+<h1>3. Points terminaux de l'API</h1>
+<h2>Structure des URL</h2>
+<p>Toutes les requêtes passent par un seul fichier. Le paramètre <code>action</code> indique l'opération, et la méthode HTTP indique s'il s'agit de lire, créer, modifier ou supprimer.</p>
+<pre>http://localhost/cinema-api/api.php?action=getFilm&amp;id=1</pre>
+<h2>Vue d'ensemble : chaque vue et son point terminal</h2>
+<table>
+<tr><th style="width:27%">Vue de l'application</th><th style="width:34%">Adresse</th><th style="width:11%">Méthode</th><th>Action de l'API</th></tr>
+<tr><td>Catalogue</td><td><code>/</code></td><td>GET</td><td><code>getFilms</code></td></tr>
+<tr><td>Liste des réalisateurs (colonne de gauche)</td><td>toutes les pages</td><td>GET</td><td><code>getRealisateurs</code></td></tr>
+<tr><td>Fiche d'un film</td><td><code>/films/:filmId</code></td><td>GET</td><td><code>getFilm</code></td></tr>
+<tr><td>Fiche d'un réalisateur : en-tête</td><td><code>/realisateurs/:realisateurId</code></td><td>GET</td><td><code>getRealisateur</code></td></tr>
+<tr><td>Fiche d'un réalisateur : ses films</td><td><code>/realisateurs/:realisateurId</code></td><td>GET</td><td><code>getFilmsByRealisateur</code></td></tr>
+<tr><td>Résultats de recherche</td><td><code>/recherche/:q</code></td><td>GET</td><td><code>searchFilms</code></td></tr>
+<tr><td>Formulaires d'ajout</td><td><code>/films/nouveau</code><br><code>/realisateurs/nouveau</code></td><td>POST</td><td><code>addFilm</code><br><code>addRealisateur</code></td></tr>
+<tr><td>Formulaires de modification</td><td><code>/films/:filmId/modifier</code><br><code>/realisateurs/:realisateurId/modifier</code></td><td>PUT</td><td><code>updateFilm</code><br><code>updateRealisateur</code></td></tr>
+<tr><td>Boutons « Supprimer » des fiches</td><td>fiches</td><td>DELETE</td><td><code>deleteFilm</code><br><code>deleteRealisateur</code></td></tr>
+</table>
+
+<h2>Autoriser l'application à appeler l'API (CORS)</h2>
+<p>L'application (port 4173) et l'API (port 80) n'ont pas la même origine, car leur port est différent. Par sécurité, le navigateur empêche alors l'application de lire les réponses. J'ai donc ajouté des en-têtes <code>Access-Control-Allow-…</code> au début de <code>api.php</code>. Avant un PUT ou un DELETE, le navigateur envoie aussi une requête <code>OPTIONS</code> pour demander la permission : l'API y répond 200.</p>
+
+<h2>Points terminaux GET</h2>
+<h3>getFilms</h3>
+<p><code>api.php?action=getFilms</code> — aucun paramètre. Renvoie le tableau de tous les films. Le champ <code>realisateur</code> (le nom) vient d'une jointure avec la table <code>realisateurs</code>.</p>
+<pre>[
+  {
+    "id": 1,
+    "titre": "Inception",
+    "annee": 2010,
+    "genre": "Science-fiction",
+    "synopsis": "Un voleur infiltre les rêves de ses cibles pour y implanter une idée.",
+    "affiche": "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    "realisateur_id": 1,
+    "realisateur": "Christopher Nolan"
+  },
+  …
+]</pre>
+<h3>getFilm</h3>
+<p><code>api.php?action=getFilm&amp;id=1</code> — <code>id</code> : numéro du film. Renvoie un seul objet, avec les mêmes champs que ci-dessus. Si le film n'existe pas, l'API répond avec le statut 404 :</p>
+<pre>{ "message": "Film introuvable" }</pre>
+<h3>getRealisateurs</h3>
+<p><code>api.php?action=getRealisateurs</code> — aucun paramètre. Renvoie le tableau de tous les réalisateurs.</p>
+<pre>[
+  { "id": 1, "nom": "Christopher Nolan", "nationalite": "Britannique", "photo": null },
+  { "id": 2, "nom": "Denis Villeneuve", "nationalite": "Canadien", "photo": null },
+  …
+]</pre>
+<h3>getRealisateur</h3>
+<p><code>api.php?action=getRealisateur&amp;id=1</code> — <code>id</code> : numéro du réalisateur. Renvoie un objet, ou le statut 404 et « Réalisateur introuvable ».</p>
+<pre>{ "id": 1, "nom": "Christopher Nolan", "nationalite": "Britannique", "photo": null }</pre>
+<h3>getFilmsByRealisateur</h3>
+<p><code>api.php?action=getFilmsByRealisateur&amp;id=1</code> — <code>id</code> : numéro du réalisateur. Renvoie le tableau de ses films, du plus ancien au plus récent, avec les mêmes champs que <code>getFilms</code>. Extrait (champs raccourcis) :</p>
+<pre>[
+  { "id": 3, "titre": "The Dark Knight", "annee": 2008, "genre": "Action", … },
+  { "id": 1, "titre": "Inception", "annee": 2010, "genre": "Science-fiction", … },
+  { "id": 2, "titre": "Interstellar", "annee": 2014, "genre": "Science-fiction", … }
+]</pre>
+<h3>searchFilms</h3>
+<p><code>api.php?action=searchFilms&amp;q=nolan</code> — <code>q</code> : texte cherché dans le titre <strong>ou</strong> dans le nom du réalisateur. Renvoie un tableau de films, vide si rien ne correspond. Si <code>q</code> est vide, l'API répond 400 et « Champ manquant : q ».</p>
+
+<h2>Points terminaux d'écriture</h2>
+<p>Les données de POST et de PUT sont envoyées au format « formulaire » (<code>application/x-www-form-urlencoded</code>).</p>
+<table>
+<tr><th style="width:23%">Action</th><th style="width:11%">Méthode</th><th>Données envoyées</th><th style="width:34%">Réponse en cas de succès</th></tr>
+<tr><td><code>addFilm</code></td><td>POST</td><td>titre*, annee*, genre*, realisateur_id*, synopsis, affiche</td><td>201, <code>{"message":"Film ajouté","id":"43"}</code></td></tr>
+<tr><td><code>updateFilm</code></td><td>PUT</td><td>id* et les mêmes champs</td><td>200, « Film modifié »</td></tr>
+<tr><td><code>deleteFilm</code></td><td>DELETE</td><td><code>&amp;id=</code> dans l'URL</td><td>200, « Film supprimé »</td></tr>
+<tr><td><code>addRealisateur</code></td><td>POST</td><td>nom*, nationalite, photo</td><td>201, « Réalisateur ajouté » et son id</td></tr>
+<tr><td><code>updateRealisateur</code></td><td>PUT</td><td>id* et les mêmes champs</td><td>200, « Réalisateur modifié »</td></tr>
+<tr><td><code>deleteRealisateur</code></td><td>DELETE</td><td><code>&amp;id=</code> dans l'URL</td><td>200, « Réalisateur supprimé »</td></tr>
+</table>
+<p>* champ obligatoire</p>
+<h2>Statuts HTTP</h2>
+<table>
+<tr><th style="width:12%">Statut</th><th>Signification dans l'API</th></tr>
+<tr><td>200</td><td>La requête a réussi.</td></tr>
+<tr><td>201</td><td>Un film ou un réalisateur a été créé.</td></tr>
+<tr><td>400</td><td>La demande est incorrecte : champ manquant, action inconnue, ou suppression d'un réalisateur qui a encore des films.</td></tr>
+<tr><td>404</td><td>Le film ou le réalisateur demandé n'existe pas.</td></tr>
+</table>
+</section>
+
+<section>
+<h1>4. Fonctionnalités de l'application</h1>
+<h2>Catalogue, filtres par époque et frise</h2>
+<p>La page d'accueil affiche tous les films. Six boutons filtrent la grille par époque et indiquent le nombre de films. La frise montre un point par film, placé à son année de sortie : un clic ouvre sa fiche.</p>
+<figure class="wide"><img src="../captures/01-accueil-ordinateur.png"><figcaption>Figure 1. Page d'accueil sur ordinateur.</figcaption></figure>
+<figure class="wide"><img src="../captures/02-filtre-epoque.png"><figcaption>Figure 2. Filtre « Années 70 » : 6 films dans la grille, les autres points de la frise deviennent gris.</figcaption></figure>
+<p>Le filtre ne rappelle pas l'API : l'application trie les films déjà reçus avec <code>films.filter(...)</code>.</p>
+<h2>Fiche d'un film</h2>
+<p>La fiche affiche le synopsis complet et un lien vers le réalisateur. Trois actions sont proposées : ajouter à « Ma liste », modifier et supprimer. Une confirmation est demandée avant toute suppression.</p>
+<figure class="wide"><img src="../captures/03-fiche-film.png"><figcaption>Figure 3. Fiche d'un film déjà présent dans « Ma liste ».</figcaption></figure>
+<h2>Fiche d'un réalisateur</h2>
+<p>Cette page réunit deux points terminaux : <code>getRealisateur</code> pour l'en-tête et <code>getFilmsByRealisateur</code> pour la filmographie. Si on essaie de supprimer un réalisateur qui a encore des films, le message de l'API s'affiche : « Impossible : ce réalisateur a encore des films ».</p>
+<figure class="wide"><img src="../captures/04-fiche-realisateur.png"><figcaption>Figure 4. Fiche de Hayao Miyazaki, avec sa frise et ses films.</figcaption></figure>
+<h2>Recherche</h2>
+<p>La recherche porte sur le titre et sur le nom du réalisateur. Elle démarre avec la touche Entrée, ce qui évite d'envoyer une requête à chaque lettre.</p>
+<figure class="wide"><img src="../captures/05-recherche.png"><figcaption>Figure 5. Résultats pour « spielberg ».</figcaption></figure>
+<h2>Formulaires d'ajout et de modification</h2>
+<p>Le même formulaire sert à ajouter et à modifier. L'aperçu de l'affiche change dès qu'on modifie l'URL. Les champs obligatoires sont vérifiés par le navigateur, puis une seconde fois par l'API.</p>
+<figure class="wide"><img src="../captures/06-formulaire.png"><figcaption>Figure 6. Formulaire prérempli pour modifier un film.</figcaption></figure>
+<h2>Ma liste à voir</h2>
+<p>L'utilisateur peut garder une liste de films à voir. Elle est enregistrée dans le <code>localStorage</code> du navigateur : elle reste donc disponible après fermeture, mais seulement sur cet appareil.</p>
+<figure class="wide"><img src="../captures/07-ma-liste.png"><figcaption>Figure 7. « Ma liste à voir ».</figcaption></figure>
+<h2>Adaptation aux écrans</h2>
+<p>La mise en page change à 1100 et à 760 pixels. Sur tablette, les filtres passent sur trois colonnes. Sur smartphone, la colonne de gauche devient un menu ☰ et les films s'affichent sur deux colonnes.</p>
+<div class="row" style="gap:4mm">
+<figure style="flex:.695"><img src="../captures/08-accueil-tablette.png"><figcaption>Figure 8. Accueil sur tablette.</figcaption></figure>
+<figure style="flex:.462"><img src="../captures/09-accueil-mobile.png"><figcaption>Figure 9. Accueil sur smartphone.</figcaption></figure>
+<figure style="flex:.462"><img src="../captures/10-menu-mobile.png"><figcaption>Figure 10. Menu ouvert.</figcaption></figure>
+<figure style="flex:.462"><img src="../captures/11-fiche-mobile.png"><figcaption>Figure 11. Fiche d'un film.</figcaption></figure>
+</div>
+<h2>Chargement et erreurs</h2>
+<ul>
+<li><strong>Chargement :</strong> « Chargement… » s'affiche en attendant la réponse.</li>
+<li><strong>Erreur :</strong> si l'API ne répond pas, la page affiche « Erreur : » suivi du message.</li>
+<li><strong>Élément absent :</strong> « Film introuvable » ou « Réalisateur introuvable » quand l'API répond 404.</li>
+<li><strong>Action refusée :</strong> le message de l'API s'affiche dans la fiche ou dans le formulaire.</li>
+</ul>
+<h2>Installation et mode hors ligne</h2>
+<p>L'application s'installe depuis Chrome ou Edge et s'ouvre dans sa propre fenêtre. Le <code>manifest.json</code> contient son nom, ses couleurs, son mode d'affichage (<code>standalone</code>) et ses icônes de 72 à 512 pixels, dont une version <em>maskable</em>.</p>
+<p>Le service worker <code>sw.js</code> intercepte les requêtes et choisit une stratégie selon leur type :</p>
+<table class="keep">
+<tr><th style="width:27%">Requête</th><th style="width:22%">Stratégie</th><th>Raison</th></tr>
+<tr><td>Données de l'API (GET)</td><td>Network First</td><td>On veut des données à jour. Hors ligne, la dernière copie est utilisée.</td></tr>
+<tr><td>Pages de l'application</td><td>Network First</td><td><code>index.html</code> change à chaque nouvelle version. Hors ligne, la copie du cache est utilisée.</td></tr>
+<tr><td>JS, CSS, icônes, affiches, police</td><td>Cache First</td><td>Leur contenu ne change pas sous un même nom : le cache est plus rapide.</td></tr>
+<tr><td>POST, PUT, DELETE</td><td>Aucun cache</td><td>Une modification doit toujours arriver à l'API.</td></tr>
+</table>
+<p>Hors ligne, les pages déjà visitées restent donc consultables, mais il n'est pas possible de modifier le catalogue.</p>
+<p><strong>Limite connue :</strong> un service worker exige HTTPS ou <code>localhost</code>. Sur mon iPhone, l'application est ouverte par l'adresse IP du PC, en HTTP : elle fonctionne et s'ajoute à l'écran d'accueil, mais sans mode hors ligne.</p>
+</section>
+
+<section>
+<h1>5. Environnement technique</h1>
+<table>
+<tr><th style="width:26%">Élément</th><th style="width:18%">Version</th><th>Rôle</th></tr>
+<tr><td>JavaScript, JSX, CSS, HTML</td><td>—</td><td>Langages de l'application</td></tr>
+<tr><td>React</td><td>19</td><td>Construire l'interface avec des composants</td></tr>
+<tr><td>React Router</td><td>7</td><td>Associer une adresse à chaque page sans recharger le site</td></tr>
+<tr><td>Vite</td><td>8</td><td>Serveur de développement et création de la version finale</td></tr>
+<tr><td>oxlint</td><td>1.94</td><td>Signaler les erreurs dans le code, notamment sur les hooks</td></tr>
+<tr><td>sharp</td><td>0.35</td><td>Créer les icônes PNG à partir du logo</td></tr>
+<tr><td>Node.js et npm</td><td>24 et 11</td><td>Exécuter Vite et installer les bibliothèques</td></tr>
+<tr><td>PHP</td><td>8.2</td><td>Langage de l'API</td></tr>
+<tr><td>MariaDB (MySQL de XAMPP)</td><td>10.4</td><td>Base de données</td></tr>
+<tr><td>XAMPP</td><td>—</td><td>Fournit Apache, PHP et MySQL sur mon PC</td></tr>
+<tr><td>Git et GitHub</td><td>—</td><td>Historique du code et dépôt en ligne</td></tr>
+<tr><td>VS Code, Chrome, Edge</td><td>—</td><td>Écriture du code, tests et outils de développement</td></tr>
+</table>
+<h2>Organisation du code</h2>
+<table>
+<tr><th style="width:30%">Dossier ou fichier</th><th>Contenu</th></tr>
+<tr><td><code>src/pages/</code></td><td>Un composant par écran (accueil, fiches, formulaires…)</td></tr>
+<tr><td><code>src/components/</code></td><td>Les morceaux réutilisables : <code>FilmCard</code>, <code>SearchBar</code>, <code>Timeline</code>…</td></tr>
+<tr><td><code>src/hooks/</code></td><td>Un hook par point terminal GET, et <code>useFavoris</code> pour le localStorage</td></tr>
+<tr><td><code>src/api.js</code></td><td>Les fonctions POST, PUT et DELETE</td></tr>
+<tr><td><code>src/config.js</code></td><td>L'URL de l'API, écrite à un seul endroit</td></tr>
+<tr><td><code>public/</code></td><td><code>manifest.json</code>, <code>sw.js</code> et les icônes</td></tr>
+</table>
+<h2>Récupérer les données : l'exemple de useFilms</h2>
+<p>Tous les hooks GET suivent le modèle vu au cours, avec trois états : les données, le chargement et l'erreur.</p>
+<pre>export function useFilms() {
+  const [films, setFilms] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() =&gt; {
+    fetch(API_URL + '?action=getFilms')
+      .then((response) =&gt; {
+        if (!response.ok) {
+          throw new Error(`Erreur HTTP ${response.status}`)
+        }
+        return response.json()
+      })
+      .then((data) =&gt; setFilms(data))
+      .catch((err) =&gt; setError(err.message))
+      .finally(() =&gt; setLoading(false))
+  }, [])
+
+  return { films, loading, error }
+}</pre>
+<h2>Principaux choix</h2>
+<ul>
+<li><strong>Pas de bibliothèque d'interface ni de gestionnaire d'état :</strong> <code>useState</code> et les props suffisent pour cette application.</li>
+<li><strong>CSS écrit à la main</strong>, avec des variables pour les couleurs, dans l'esprit du premier site réalisé pour l'API.</li>
+<li><strong>Service worker écrit à la main</strong> plutôt que généré par une extension, pour en comprendre chaque partie.</li>
+</ul>
+</section>
+
+<section>
+<h1>6. Utilisation de l'intelligence artificielle</h1>
+<h2>Outil utilisé</h2>
+<p>J'ai utilisé <strong>Claude Code</strong> (Anthropic, modèles Claude Opus 5.5 et 5.6), un assistant qui peut lire les fichiers du projet, écrire du code et lancer des commandes. Le fichier <code>NOTES_IA.md</code> du dépôt contient le journal détaillé.</p>
+<h2>Méthode</h2>
+<p>J'ai fixé le cadre au départ : le sujet, les vues attendues, les conventions du cours à respecter et l'interdiction de modifier l'architecture de l'API. Le travail a suivi les étapes conseillées dans les consignes. À la fin de chacune, l'assistant expliquait les fichiers créés et attendait mon accord pour continuer.</p>
+<h2>Tâches réalisées avec l'IA</h2>
+<table>
+<tr><th style="width:24%">Étape</th><th>Travail de l'assistant</th></tr>
+<tr><td>Conception</td><td>Proposition des vues, du tableau vue / point terminal, de l'arborescence et des croquis</td></tr>
+<tr><td>Environnement</td><td>Création du projet Vite, des routes et de la structure</td></tr>
+<tr><td>Communication</td><td>Écriture des hooks, explication du CORS et ajout des en-têtes dans l'API</td></tr>
+<tr><td>Interface</td><td>Écriture des pages, des composants, des formulaires et du CSS</td></tr>
+<tr><td>PWA</td><td>Manifeste, icônes, service worker et tests</td></tr>
+<tr><td>Dépannage</td><td>Diagnostic et réparation de MySQL, deux fois en panne après des arrêts brutaux</td></tr>
+<tr><td>Rapport</td><td>Captures d'écran et rédaction d'une première version de ce document</td></tr>
+</table>
+<p>La plus grande partie du code de l'application a donc été écrite par l'assistant, sous ma direction.</p>
+<h2>Adaptations en cours de route</h2>
+<ul>
+<li><strong>Hooks :</strong> une première version modifiait un état directement dans <code>useEffect</code>. L'outil oxlint l'a signalé, et les hooks ont été ramenés au modèle du cours.</li>
+<li><strong>Frise :</strong> elle commençait toujours en 1950, ce qui cachait les films récents sur smartphone. Elle commence maintenant à la décennie du premier film affiché.</li>
+<li><strong>Fiche film :</strong> l'affiche a été réduite sur tablette, car le texte était trop serré.</li>
+</ul>
+<h2>Vérifications que j'ai faites</h2>
+<ul>
+<li>J'ai installé l'application dans Edge : elle s'ouvre dans sa propre fenêtre.</li>
+<li>J'ai testé le mode hors ligne : les pages déjà visitées s'affichent avec leurs données.</li>
+<li>J'ai testé l'application sur mon iPhone dans Safari, avec les données de l'API.</li>
+<li>Ces tests m'ont permis de repérer une panne de la base de données : l'API renvoyait une erreur PHP au lieu de JSON.</li>
+</ul>
+<div class="todo"><strong>À compléter par Amaury avant la remise</strong> (puis supprimer cet encadré) : tes autres vérifications (ajout, modification, suppression, recherche, menu mobile), les parties du code que tu as relues ou modifiées toi-même, et ce que tu as appris en les étudiant.</div>
+</section>
+</body>
+</html>

@@ -2,30 +2,46 @@
 
 Application web progressive (PWA) qui exploite l'API REST **cinema-api** (PHP + MySQL) : catalogue de films, fiches des films et des réalisateurs, recherche, filtres par époque, frise chronologique, ajout / modification / suppression, liste « à voir » enregistrée sur l'appareil.
 
-Projet d'examen — HEPL, Écriture multimédia (EMMU3), cours « Techniques de développement d'applications web et mobiles ».
+Projet d'examen d'Amaury Decloux — HEPL, Écriture multimédia (EMMU3), cours « Techniques de développement d'applications web et mobiles ».
 
-> README provisoire : il sera complété à la fin du projet (import de la base, configuration de l'URL de l'API, test de la PWA).
+![Page d'accueil de la Cinémathèque](docs/captures/01-accueil-ordinateur.png)
 
 ## Prérequis
 
 - [Node.js](https://nodejs.org/) 20.19 ou plus récent (testé avec Node 24)
-- [XAMPP](https://www.apachefriends.org/) (Apache + MySQL) avec l'API `cinema-api` dans `C:\xampp\htdocs\cinema-api`
+- [XAMPP](https://www.apachefriends.org/) (Apache + MySQL, PHP 8)
+- le dossier de l'API `cinema-api`, qui contient aussi la base de données `cinema.sql`
 
-## Installation
+## 1. Installer et lancer l'API
+
+1. Copier le dossier `cinema-api` dans `C:\xampp\htdocs\`.
+2. Dans le panneau XAMPP, démarrer **Apache** et **MySQL**.
+3. Ouvrir <http://localhost/phpmyadmin>, onglet **Importer**, choisir `C:\xampp\htdocs\cinema-api\cinema.sql`, puis **Importer**. Le fichier crée la base `cinema` (16 réalisateurs, 42 films). Si une base `cinema` existe déjà, la supprimer avant.
+4. Vérifier : <http://localhost/cinema-api/api.php?action=getFilms> doit afficher du JSON.
+
+La connexion à MySQL (utilisateur `root`, sans mot de passe) se règle dans `cinema-api/db.php`.
+
+## 2. Installer l'application
+
+Dans le dossier `cinema-pwa` :
 
 ```powershell
 npm install
 ```
 
-## Lancement en développement
+### URL de l'API
 
-```powershell
-npm run dev
+Elle est définie à un seul endroit, dans `src/config.js` :
+
+```js
+export const API_URL = `http://${window.location.hostname}/cinema-api/api.php`
 ```
 
-Puis ouvrir `http://localhost:5173`. Le service worker n'est **pas** actif dans ce mode (il garderait en cache le code en cours de modification).
+Il n'y a rien à changer si l'API est dans `htdocs/cinema-api` sur la même machine. Sinon, remplacer cette valeur puis relancer `npm run build`.
 
-## Version PWA (service worker, installation, hors ligne)
+## 3. Lancer l'application
+
+### Version PWA (à utiliser pour tester le projet)
 
 ```powershell
 npm run build
@@ -35,26 +51,58 @@ npm run build
 npm run preview
 ```
 
-Puis ouvrir `http://localhost:4173` dans Chrome ou Edge : l'icône « Installer » apparaît dans la barre d'adresse.
+Ouvrir <http://localhost:4173> dans Chrome ou Edge. L'icône d'installation apparaît dans la barre d'adresse.
 
-Vérifications dans les DevTools (F12) → onglet **Application** : *Manifest*, *Service workers* (cocher « Update on reload » pendant le développement), *Cache storage* → `cinemaCache-v1`. Pour tester hors ligne : cocher « Offline » dans *Application → Service workers*, ou arrêter Apache dans XAMPP.
-
-## Régénérer les icônes
-
-Les icônes de `public/images/icons/` sont créées à partir du logo par `scripts/generate-icons.js` :
+### Version de développement
 
 ```powershell
-npm run icons
+npm run dev
 ```
 
-## Tester sur un téléphone (même réseau Wi-Fi)
+Ouvrir <http://localhost:5173>. Le service worker n'est **pas** actif dans ce mode : il garderait en cache le code en cours de modification.
+
+## 4. Vérifier la PWA
+
+Dans les DevTools (F12), onglet **Application** :
+
+- *Manifest* : nom, icônes, couleurs ;
+- *Service workers* : `sw.js` activé (cocher « Update on reload » pendant le développement) ;
+- *Cache storage* : `cinemaCache-v1`.
+
+Pour tester hors ligne : visiter quelques pages, cocher « Offline » dans *Application → Service workers*, puis recharger. Les pages déjà visitées s'affichent avec leurs données.
+
+## 5. Tester sur un téléphone (même réseau)
 
 ```powershell
 npm run preview -- --host
 ```
 
-Ouvrir sur le téléphone l'adresse « Network » affichée (ex. `http://192.168.1.20:4173`). L'API est appelée à la même adresse IP (voir `src/config.js`). Sur HTTP via une adresse IP, le navigateur refuse le service worker (il exige HTTPS ou `localhost`) : l'application fonctionne et peut être ajoutée à l'écran d'accueil, mais sans mode hors ligne.
+Ouvrir sur le téléphone l'adresse « Network » affichée. L'API est appelée à la même adresse IP. En HTTP sur une adresse IP, le navigateur refuse le service worker (il exige HTTPS ou `localhost`) : l'application fonctionne et peut être ajoutée à l'écran d'accueil, mais sans mode hors ligne.
+
+## Commandes
+
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | serveur de développement |
+| `npm run build` | version finale dans `dist/` |
+| `npm run preview` | sert la version finale |
+| `npm run lint` | vérifie le code avec oxlint |
+| `npm run icons` | régénère les icônes à partir du logo |
+
+## Organisation du code
+
+```
+public/          manifest.json, sw.js, icônes
+scripts/         génération des icônes
+src/config.js    URL de l'API
+src/api.js       POST, PUT, DELETE
+src/hooks/       un hook par endpoint GET + useFavoris (localStorage)
+src/components/  petits composants réutilisables
+src/pages/       un composant par écran
+docs/            conception et captures d'écran
+NOTES_IA.md      journal d'utilisation de l'IA
+```
 
 ## Technologies
 
-React 19, Vite 8, React Router 7, CSS maison, service worker écrit à la main, sharp (génération des icônes).
+React 19, React Router 7, Vite 8, CSS et service worker écrits à la main, sharp (génération des icônes).

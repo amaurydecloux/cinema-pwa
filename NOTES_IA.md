@@ -76,10 +76,20 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 **10 décembre 2026 — deux problèmes rencontrés en testant**
 - `localhost:4173` refusait la connexion : j'avais lancé `npm run build` et `npm run preview` depuis `C:\xampp\htdocs` au lieu de `C:\xampp\htdocs\cinema-pwa` (npm cherche `package.json` dans le dossier courant). L'IA a relancé les commandes dans le bon dossier.
 - L'app affichait « Unexpected token '<' … is not valid JSON » : l'API renvoyait une erreur PHP (`Table 'cinema.realisateurs' doesn't exist in engine`). Le journal de MySQL montrait qu'il n'avait plus été arrêté proprement depuis le 8 décembre (crash recovery à chaque démarrage) et le fichier `realisateurs.ibd` était abîmé. Avec mon accord, l'IA a sauvegardé les fichiers de la base (`C:\xampp\mysql\backup_cinema_2026-12-10\`), supprimé la base `cinema` et réimporté `cinema.sql` (16 réalisateurs, 42 films, `CHECK TABLE` OK). Leçon : arrêter MySQL proprement avant d'éteindre le PC (`mysqladmin -u root shutdown` ou Stop dans XAMPP).
-- Vérification dans Chrome après réparation : 42 films, service worker actif, critères du manifeste remplis, fichiers avec hash et réponses de l'API dans le cache (capture : `docs/captures/chrome-pwa-accueil.png`). Dans Edge, l'icône « Application disponible » apparaît dans la barre d'adresse.
+- Vérification dans Chrome après réparation : 42 films, service worker actif, critères du manifeste remplis, fichiers avec hash et réponses de l'API dans le cache (capture : `docs/captures/01-accueil-ordinateur.png`). Dans Edge, l'icône « Application disponible » apparaît dans la barre d'adresse.
 
 **Ce que j'ai vérifié / modifié**
 - 10 décembre 2026 : application installée dans Edge (icône « Application disponible » de la barre d'adresse) : elle s'ouvre dans sa propre fenêtre avec l'icône de la bobine.
 - 10 décembre 2026 : test hors ligne réussi (les pages déjà visitées s'affichent avec leurs données).
 - iPhone : `npm run preview -- --host` refusait de démarrer (« Found another Vite preview process for this project ») car un preview tournait déjà dans un autre terminal → l'arrêter d'abord (Ctrl+C). Le PC est relié au partage de connexion de l'iPhone (adresse 172.20.10.2).
 - 10 décembre 2026 : test sur iPhone réussi (Safari sur `http://172.20.10.2:4173`, données de l'API chargées, ajout sur l'écran d'accueil). Comme prévu, pas de service worker sur iPhone en HTTP (contexte non sécurisé) : le hors-ligne se démontre sur le PC.
+
+## Étape 6 — Rapports et livrables (à partir du 29 décembre 2026)
+
+**Ce que l'IA a fait** (modèle Claude Opus 5.6)
+- README complet : installation de l'API et de la base, lancement, vérification de la PWA, test sur téléphone.
+- 11 captures d'écran (ordinateur, tablette, smartphone) dans `docs/captures/`.
+- Première version du rapport PWA (`docs/rapport/rapport-pwa.html`, exporté en PDF), avec les 6 rubriques des consignes.
+
+**Ce que j'ai vérifié / modifié**
+- _À compléter : relecture du rapport et rubrique 6._

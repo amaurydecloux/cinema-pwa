@@ -25,3 +25,6 @@ dist-ssr
 
 # Fichiers propres à Claude Code (configuration locale)
 .claude/
+
+# Rapports PDF : remis sur Moodle et Teams, pas dans le dépôt
+docs/rapport/*.pdf
