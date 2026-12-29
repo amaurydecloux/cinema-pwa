@@ -113,7 +113,7 @@ README (prérequis XAMPP + Node, import de cinema.sql, lancement de l'API, `npm 
 - Le navigateur intégré de l'application Claude bloque les requêtes du service worker vers `localhost:80` → tester la PWA dans le vrai Chrome (outil chrome-devtools) ou laisser Amaury tester.
 - L'émulation « Offline » de la page ne coupe pas le service worker : pour tester, arrêter le serveur preview ou cocher Offline dans Application → Service workers.
 - Changer `CACHE_NAME` (v1 → v2) à chaque nouvelle version livrée.
-- [ ] Étape 6 — Fait : README, captures, rapport PWA v1 (`docs/rapport/rapport-pwa.html` → PDF avec Edge headless `--print-to-pdf`). Reste : encadré rouge de la rubrique 6 (Amaury), rapport API + zip Teams, fiche oral, `.txt` avec URL du dépôt.
+- [ ] Étape 6 — Fait : README, copie de l'API dans `api/cinema-api/` (à refaire si `htdocs/cinema-api` change), captures, rapport PWA v1 (`docs/rapport/rapport-pwa.html` → PDF avec Edge headless `--print-to-pdf`). Reste : encadré rouge de la rubrique 6 (Amaury), rapport API + zip Teams, fiche oral, `.txt` avec URL du dépôt.
 
 ## Dépannage XAMPP
 - 8 décembre 2026 : MySQL refusait de démarrer (`Incorrect file format 'proxies_priv'`, table système Aria abîmée après un arrêt brutal). Réparé en copiant `C:\xampp\mysql\backup\mysql\proxies_priv.MAD/.MAI` dans `data\mysql\` (fichiers abîmés gardés dans `C:\xampp\mysql\backup_proxies_priv_2026-12-08\`). Pour voir l'erreur réelle : `C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini --standalone --console`.

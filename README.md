@@ -10,11 +10,12 @@ Projet d'examen d'Amaury Decloux — HEPL, Écriture multimédia (EMMU3), cours 
 
 - [Node.js](https://nodejs.org/) 20.19 ou plus récent (testé avec Node 24)
 - [XAMPP](https://www.apachefriends.org/) (Apache + MySQL, PHP 8)
-- le dossier de l'API `cinema-api`, qui contient aussi la base de données `cinema.sql`
+
+L'API et la base de données (`cinema.sql`) sont fournies dans le dossier `api/cinema-api` de ce dépôt.
 
 ## 1. Installer et lancer l'API
 
-1. Copier le dossier `cinema-api` dans `C:\xampp\htdocs\`.
+1. Copier le dossier `api/cinema-api` de ce dépôt dans `C:\xampp\htdocs\`, pour obtenir `C:\xampp\htdocs\cinema-api`.
 2. Dans le panneau XAMPP, démarrer **Apache** et **MySQL**.
 3. Ouvrir <http://localhost/phpmyadmin>, onglet **Importer**, choisir `C:\xampp\htdocs\cinema-api\cinema.sql`, puis **Importer**. Le fichier crée la base `cinema` (16 réalisateurs, 42 films). Si une base `cinema` existe déjà, la supprimer avant.
 4. Vérifier : <http://localhost/cinema-api/api.php?action=getFilms> doit afficher du JSON.
@@ -92,6 +93,7 @@ Ouvrir sur le téléphone l'adresse « Network » affichée. L'API est appelée 
 ## Organisation du code
 
 ```
+api/cinema-api/  copie de l'API PHP et de la base (cinema.sql)
 public/          manifest.json, sw.js, icônes
 scripts/         génération des icônes
 src/config.js    URL de l'API

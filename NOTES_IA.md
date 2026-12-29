@@ -88,6 +88,7 @@ Ce fichier sert à la rubrique 6 du rapport PWA (« utilisation de l'IA : outils
 
 **Ce que l'IA a fait** (modèle Claude Opus 5.6)
 - README complet : installation de l'API et de la base, lancement, vérification de la PWA, test sur téléphone.
+- Copie de l'API et de `cinema.sql` dans `api/cinema-api/`, pour que le projet puisse être lancé à partir du seul dépôt.
 - 11 captures d'écran (ordinateur, tablette, smartphone) dans `docs/captures/`.
 - Première version du rapport PWA (`docs/rapport/rapport-pwa.html`, exporté en PDF), avec les 6 rubriques des consignes.
 
